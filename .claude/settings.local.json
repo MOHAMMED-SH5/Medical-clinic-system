@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/xampp/php/php.exe -r ' *)",
+      "Bash(rm -rf /c/xampp/htdocs/smart-clicnk/modules/pharmacy)",
+      "Bash(mkdir -p /c/xampp/htdocs/smart-clicnk/modules/pharmacy/includes)",
+      "Bash(C:/xampp/php/php.exe -l /c/xampp/htdocs/smart-clicnk/config/lang.php)",
+      "Bash(C:/xampp/php/php.exe -l /c/xampp/htdocs/smart-clicnk/api/chatbot.php)",
+      "Bash(C:/xampp/php/php.exe -l /c/xampp/htdocs/smart-clicnk/modules/ai/dashboard.php)",
+      "Bash(C:/xampp/php/php.exe -l /c/xampp/htdocs/smart-clicnk/modules/ai/engine.php)",
+      "PowerShell(& \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root -e \"SHOW TABLES FROM smart_clinic;\" 2>&1)",
+      "PowerShell(& \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root smart_clinic -e \"CREATE TABLE IF NOT EXISTS insurance_claims \\(id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, claim_number VARCHAR\\(30\\) NOT NULL UNIQUE, patient_id INT UNSIGNED NOT NULL, doctor_id INT UNSIGNED NOT NULL, appointment_id INT UNSIGNED DEFAULT NULL, diagnosis VARCHAR\\(500\\) DEFAULT NULL, claim_amount DECIMAL\\(10,2\\) NOT NULL DEFAULT 0, approved_amount DECIMAL\\(10,2\\) DEFAULT NULL, status ENUM\\('pending','under_review','approved','rejected','paid'\\) NOT NULL DEFAULT 'pending', insurance_notes TEXT DEFAULT NULL, rejection_reason VARCHAR\\(500\\) DEFAULT NULL, reviewed_by INT UNSIGNED DEFAULT NULL, reviewed_at DATETIME DEFAULT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\\) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\" 2>&1)",
+      "Bash(mysql -u root smart_clinic -e ' *)"
+    ]
+  }
+}
